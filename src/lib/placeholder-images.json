@@ -1,0 +1,22 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-dance",
+      "description": "Elegant contemporary dancer in motion",
+      "imageUrl": "https://images.unsplash.com/photo-1550026593-cb89847b168d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb250ZW1wb3JhcnklMjBkYW5jZXxlbnwwfHx8fDE3NzE5MTY5MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "contemporary dance"
+    },
+    {
+      "id": "hip-hop",
+      "description": "Urban hip-hop dance crew",
+      "imageUrl": "https://images.unsplash.com/photo-1548123378-bde4eca81d2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxoaXAlMjBob3AlMjBkYW5jZXxlbnwwfHx8fDE3NzE5MTY5MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hip hop dance"
+    },
+    {
+      "id": "classical",
+      "description": "Classical ballet performance",
+      "imageUrl": "https://images.unsplash.com/photo-1622839043917-29cd8703c505?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2xhc3NpY2FsJTIwYmFsbGV0fGVufDB8fHx8MTc3MTkxNjkyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "classical ballet"
+    }
+  ]
+}

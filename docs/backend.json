@@ -1,0 +1,176 @@
+
+{
+  "entities": {
+    "Student": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Student",
+      "type": "object",
+      "description": "Represents a user (Student or Faculty) registered with Elite Dancer, including their personal details, dance preferences, and role within the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Student entity, corresponding to the Firebase Authentication User ID."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The primary email address of the user.",
+          "format": "email"
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "The mobile contact number of the user."
+        },
+        "age": {
+          "type": "number",
+          "description": "The age of the user."
+        },
+        "gender": {
+          "type": "string",
+          "description": "The gender of the user."
+        },
+        "danceStyle": {
+          "type": "string",
+          "description": "The user's preferred dance style."
+        },
+        "batchPreference": {
+          "type": "string",
+          "description": "The user's preferred batch time."
+        },
+        "experienceLevel": {
+          "type": "string",
+          "description": "The user's experience level."
+        },
+        "registeredAt": {
+          "type": "string",
+          "description": "Timestamp when the profile was initially registered.",
+          "format": "date-time"
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user (e.g., 'student', 'faculty'). 'faculty' grants platform management access.",
+          "enum": ["student", "faculty"]
+        },
+        "enrolledBatchIds": {
+          "type": "array",
+          "description": "References to DanceBatch entities the student is currently enrolled in.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "fullName",
+        "email",
+        "mobileNumber",
+        "age",
+        "gender",
+        "danceStyle",
+        "batchPreference",
+        "experienceLevel",
+        "registeredAt",
+        "role"
+      ]
+    },
+    "DanceBatch": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DanceBatch",
+      "type": "object",
+      "description": "Represents a specific dance class batch offered by Elite Dancer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the DanceBatch entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "A descriptive name for the batch."
+        },
+        "danceStyle": {
+          "type": "string",
+          "description": "The dance style taught in this batch."
+        },
+        "experienceLevel": {
+          "type": "string",
+          "description": "The experience level targeted by this batch."
+        },
+        "schedule": {
+          "type": "string",
+          "description": "The detailed schedule and timings for this batch."
+        },
+        "capacity": {
+          "type": "number",
+          "description": "The maximum number of students that can be enrolled in this batch."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Indicates if the batch is currently active and open for enrollment."
+        },
+        "studentIds": {
+          "type": "array",
+          "description": "References to Student entities currently enrolled in this batch.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "danceStyle",
+        "experienceLevel",
+        "schedule",
+        "capacity",
+        "isActive"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous",
+      "google.com",
+      "phone"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/students/{studentId}",
+        "definition": {
+          "entityName": "Student",
+          "schema": {
+            "$ref": "#/backend/entities/Student"
+          },
+          "description": "Stores all user profiles. Document ID matches the Auth UID. Role 'faculty' allows cross-user data management.",
+          "params": [
+            {
+              "name": "studentId",
+              "description": "The unique identifier of the user (UID)."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/danceBatches/{batchId}",
+        "definition": {
+          "entityName": "DanceBatch",
+          "schema": {
+            "$ref": "#/backend/entities/DanceBatch"
+          },
+          "description": "Stores dance class batches. Managed by faculty, readable by all authenticated users.",
+          "params": [
+            {
+              "name": "batchId",
+              "description": "The unique identifier for a batch."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
